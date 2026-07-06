@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionScan | Spectacle Recommendation</title>
+  <meta name="theme-color" content="#C62828" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="frames">
+  <nav class="navbar"><div class="nav-container"><a class="nav-logo" href="home.html"><div class="logo-icon">👁</div><span class="logo-text">Vision<span class="logo-accent">Scan</span></span></a><ul class="nav-links" id="siteNav"><li><a data-nav href="home.html" class="nav-link">Home</a></li><li><a data-nav href="scanner.html" class="nav-link">Scanner</a></li><li><a data-nav href="report.html" class="nav-link">Report</a></li><li><a data-nav href="hospitals.html" class="nav-link">Hospitals</a></li><li><a data-nav href="frames.html" class="nav-link active">Frames</a></li><li><a data-nav href="tips.html" class="nav-link">Tips</a></li><li><a data-nav href="about.html" class="nav-link">About</a></li><li><a data-nav href="contact.html" class="nav-link">Contact</a></li></ul><div class="nav-actions"><button id="themeToggle" class="btn-dark-toggle">🌙</button><button id="menuToggle" class="hamburger">☰</button></div></div></nav>
+  <main>
+    <section class="page-hero"><div class="container"><div class="page-hero-inner"><div class="pill">Spectacle Recommendation</div><h1>Detect face shape and match the right frame</h1><p>Upload a clear front-facing photo to predict face shape and generate a premium frame recommendation.</p></div></div></section>
+    <section class="section"><div class="container"><div class="frames-grid"><article class="card"><div class="pill">Upload Face</div><h3>Choose a face image</h3><input id="faceUpload" class="form-input" type="file" accept="image/*"><img id="facePreview" class="scanner-preview" alt="Face preview"><button id="detectShapeBtn" class="btn-primary btn-full" disabled>Detect Face Shape</button></article><article id="frameResult" class="card" style="display:none"><div class="pill">Detected Face Shape</div><h3 id="faceShapeName">Face Shape</h3><p id="faceShapeDetails"></p><div id="frameRecommendations" class="frame-recommendations"></div></article></div></div></section>
+  </main>
+  <footer class="footer"><div class="footer-container"><div class="footer-brand"><a class="nav-logo" href="home.html"><div class="logo-icon">👁</div><span class="logo-text">Vision<span class="logo-accent">Scan</span></span></a><p>Premium AI eye-health screening with a modern medical experience.</p></div><div class="footer-links"><h5>Pages</h5><a href="scanner.html">Scanner</a><a href="report.html">Report</a><a href="hospitals.html">Hospitals</a><a href="frames.html">Frames</a></div><div class="footer-links"><h5>Explore</h5><a href="tips.html">Eye Care Tips</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><div class="footer-links"><h5>Support</h5><a href="mailto:hello@visionscan.health">Email</a><a href="https://www.google.com/maps" target="_blank" rel="noreferrer">Maps</a></div></div><div class="footer-bottom"><p>© 2026 VisionScan</p><p>Screening aid only. Always consult a qualified ophthalmologist.</p></div></footer>
+  <div id="toast" class="toast"></div><script src="js/multipage.js"></script>
+</body>
+</html>

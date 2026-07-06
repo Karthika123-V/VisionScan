@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VisionScan – AI-Powered Eye Health Detector</title>
+  <meta name="theme-color" content="#C62828" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
@@ -56,11 +57,11 @@
       </h1>
       <p class="hero-subtitle">Upload your eye image or use your webcam. Our advanced AI detects Cataract, Glaucoma, Diabetic Retinopathy and more in seconds.</p>
       <div class="hero-btns">
-        <button class="btn-primary" onclick="scrollTo('#scanner')">
+        <button class="btn-primary" onclick="scrollToSection('#scanner')">
           <span>Start Eye Scan</span>
           <div class="btn-ripple"></div>
         </button>
-        <button class="btn-outline" onclick="scrollTo('#dashboard')">View Dashboard</button>
+        <button class="btn-outline" onclick="scrollToSection('#dashboard')">View Dashboard</button>
       </div>
       <div class="hero-stats">
         <div class="stat"><span class="stat-num" data-target="98">0</span><span>%</span><p>Accuracy</p></div>
@@ -156,7 +157,10 @@
     <!-- Loading -->
     <div class="loading-overlay" id="loadingOverlay" style="display:none">
       <div class="loading-card">
-        <div class="loading-eye">👁</div>
+        <div class="loading-orbit">
+          <div class="loading-spinner"></div>
+          <div class="loading-eye">👁</div>
+        </div>
         <div class="loading-bar-wrap">
           <div class="loading-bar" id="loadingBar"></div>
         </div>
@@ -180,6 +184,12 @@
           <div class="disease-badge" id="diseaseBadge">Cataract</div>
           <div class="confidence-ring">
             <svg viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="confGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C62828" />
+                  <stop offset="100%" stop-color="#EF5350" />
+                </linearGradient>
+              </defs>
               <circle cx="60" cy="60" r="50" class="ring-bg"/>
               <circle cx="60" cy="60" r="50" class="ring-fill" id="confRing" stroke-dasharray="0 314"/>
             </svg>
@@ -316,6 +326,18 @@
       <div class="section-badge">Analytics</div>
       <h2 class="section-title">Your Dashboard</h2>
       <p class="section-sub">Track your eye health journey</p>
+    </div>
+    <div class="dashboard-banner card">
+      <div>
+        <div class="pill">Clinical overview</div>
+        <h3>Scan intelligence at a glance</h3>
+        <p>Monitor scan trends, hospital activity, and report generation from one premium control panel.</p>
+      </div>
+      <div class="dashboard-banner-metrics">
+        <div><strong>Live</strong><span>Analysis ready</span></div>
+        <div><strong>24/7</strong><span>Secure access</span></div>
+        <div><strong>AI</strong><span>Clinical support</span></div>
+      </div>
     </div>
     <div class="stats-grid">
       <div class="stat-card" data-color="red">
