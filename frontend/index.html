@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionScan – AI-Powered Eye Health Detector</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <div class="logo-icon">👁</div>
+      <span class="logo-text">Vision<span class="logo-accent">Scan</span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#scanner" class="nav-link">AI Scanner</a></li>
+      <li><a href="#hospitals" class="nav-link">Hospitals</a></li>
+      <li><a href="#frames" class="nav-link">Frames</a></li>
+      <li><a href="#tips" class="nav-link">Eye Tips</a></li>
+      <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-dark-toggle" id="darkToggle" title="Toggle Dark Mode">🌙</button>
+      <button class="btn-voice" id="voiceBtn" title="Voice Guidance">🔊</button>
+      <select class="lang-select" id="langSelect">
+        <option value="en">EN</option>
+        <option value="hi">HI</option>
+        <option value="ta">TA</option>
+      </select>
+      <button class="hamburger" id="hamburger">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg-circles">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">🏥 AI-Powered Healthcare</div>
+      <h1 class="hero-title">
+        Detect Eye Diseases<br/>
+        <span class="gradient-text">Instantly with AI</span>
+      </h1>
+      <p class="hero-subtitle">Upload your eye image or use your webcam. Our advanced AI detects Cataract, Glaucoma, Diabetic Retinopathy and more in seconds.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollTo('#scanner')">
+          <span>Start Eye Scan</span>
+          <div class="btn-ripple"></div>
+        </button>
+        <button class="btn-outline" onclick="scrollTo('#dashboard')">View Dashboard</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="98">0</span><span>%</span><p>Accuracy</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="50000">0</span><span>+</span><p>Scans Done</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="4">0</span><span></span><p>Diseases Detected</p></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="eye-scanner-anim">
+        <div class="eye-outer">
+          <div class="eye-inner">
+            <div class="pupil">
+              <div class="scan-line"></div>
+            </div>
+          </div>
+        </div>
+        <div class="scan-rings">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+        </div>
+        <div class="scan-dots">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Features strip -->
+  <div class="features-strip">
+    <div class="feature-item"><span>🔬</span><p>AI Detection</p></div>
+    <div class="feature-item"><span>📊</span><p>Instant Report</p></div>
+    <div class="feature-item"><span>🏥</span><p>Find Hospitals</p></div>
+    <div class="feature-item"><span>👓</span><p>Frame Advisor</p></div>
+    <div class="feature-item"><span>💡</span><p>Eye Care Tips</p></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ AI SCANNER ═══════════════════════════════ -->
+<section class="section" id="scanner">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">AI Scanner</div>
+      <h2 class="section-title">Eye Disease Detection</h2>
+      <p class="section-sub">Upload an eye image or use your webcam for instant AI-powered diagnosis</p>
+    </div>
+
+    <div class="scanner-grid">
+      <!-- Upload Card -->
+      <div class="card upload-card" id="uploadCard">
+        <div class="card-header-icon">📤</div>
+        <h3>Upload Eye Image</h3>
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-icon">👁</div>
+          <p>Drag & drop your eye image here</p>
+          <span>or</span>
+          <label class="btn-upload" for="fileInput">Browse File</label>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <p class="upload-hint">Supports JPG, PNG, WEBP (max 10MB)</p>
+        </div>
+        <div class="preview-container" id="previewContainer" style="display:none">
+          <img id="previewImg" src="" alt="Preview" />
+          <button class="btn-remove" id="removeImg">✕ Remove</button>
+        </div>
+        <button class="btn-primary btn-full" id="analyzeBtn" disabled>
+          <span id="analyzeBtnText">🔍 Analyze Eye</span>
+          <div class="btn-ripple"></div>
+        </button>
+      </div>
+
+      <!-- Webcam Card -->
+      <div class="card webcam-card" id="webcamCard">
+        <div class="card-header-icon">📷</div>
+        <h3>Use Webcam</h3>
+        <div class="webcam-container">
+          <video id="webcamVideo" autoplay playsinline></video>
+          <canvas id="webcamCanvas" style="display:none"></canvas>
+          <div class="webcam-overlay" id="webcamOverlay">
+            <div class="webcam-placeholder">
+              <span>📷</span>
+              <p>Camera not started</p>
+            </div>
+          </div>
+        </div>
+        <div class="webcam-btns">
+          <button class="btn-secondary" id="startCamBtn">▶ Start Camera</button>
+          <button class="btn-primary" id="captureBtn" disabled>📸 Capture & Analyze</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none">
+      <div class="loading-card">
+        <div class="loading-eye">👁</div>
+        <div class="loading-bar-wrap">
+          <div class="loading-bar" id="loadingBar"></div>
+        </div>
+        <p id="loadingText">Analyzing your eye image...</p>
+        <div class="loading-steps">
+          <span class="step active" id="step1">Preprocessing</span>
+          <span class="step" id="step2">AI Inference</span>
+          <span class="step" id="step3">Generating Report</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Card -->
+    <div class="result-section" id="resultSection" style="display:none">
+      <div class="result-header">
+        <h3>🔬 Diagnosis Result</h3>
+        <button class="btn-outline btn-sm" id="newScanBtn">New Scan</button>
+      </div>
+      <div class="result-grid">
+        <div class="result-main card">
+          <div class="disease-badge" id="diseaseBadge">Cataract</div>
+          <div class="confidence-ring">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" class="ring-bg"/>
+              <circle cx="60" cy="60" r="50" class="ring-fill" id="confRing" stroke-dasharray="0 314"/>
+            </svg>
+            <div class="conf-text">
+              <span id="confValue">0</span><small>%</small>
+              <p>Confidence</p>
+            </div>
+          </div>
+          <div class="risk-badge" id="riskBadge">High Risk</div>
+        </div>
+        <div class="result-details card">
+          <h4 id="diseaseTitle">Disease Name</h4>
+          <p id="diseaseDesc" class="disease-desc"></p>
+          <div class="detail-section">
+            <h5>⚠️ Possible Causes</h5>
+            <ul id="causesList"></ul>
+          </div>
+          <div class="detail-section">
+            <h5>🩺 Symptoms</h5>
+            <ul id="symptomsList"></ul>
+          </div>
+          <div class="detail-section">
+            <h5>✅ Recommended Action</h5>
+            <p id="recommendation" class="recommendation-text"></p>
+          </div>
+          <div class="consult-banner" id="consultBanner">
+            <span>🚨</span>
+            <p>Immediate doctor consultation recommended!</p>
+          </div>
+        </div>
+        <div class="result-chart card">
+          <h4>Probability Distribution</h4>
+          <canvas id="probChart"></canvas>
+        </div>
+      </div>
+      <!-- Report Form -->
+      <div class="report-form card" id="reportForm">
+        <h4>📋 Generate Report</h4>
+        <div class="form-grid">
+          <input type="text" id="patientName" placeholder="Patient Name" class="form-input" />
+          <input type="number" id="patientAge" placeholder="Age" class="form-input" />
+          <select id="patientGender" class="form-input">
+            <option value="">Gender</option>
+            <option>Male</option><option>Female</option><option>Other</option>
+          </select>
+          <input type="email" id="patientEmail" placeholder="Email (optional)" class="form-input" />
+        </div>
+        <div class="report-btns">
+          <button class="btn-primary" id="downloadReportBtn">⬇ Download PDF Report</button>
+          <button class="btn-outline" id="emailReportBtn">📧 Email Report</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ HOSPITALS ═══════════════════════════════ -->
+<section class="section section-alt" id="hospitals">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">Nearby</div>
+      <h2 class="section-title">Eye Hospitals</h2>
+      <p class="section-sub">Find the best eye care centers near you</p>
+    </div>
+    <div class="hospital-search">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="citySearch" placeholder="Search by city, state or district..." class="search-input" />
+        <button class="btn-primary btn-sm" id="searchHospBtn">Search</button>
+      </div>
+    </div>
+    <div class="hospitals-grid" id="hospitalsGrid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FRAME RECOMMENDATION ═══════════════════════════════ -->
+<section class="section" id="frames">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">Style AI</div>
+      <h2 class="section-title">Spectacle Frame Advisor</h2>
+      <p class="section-sub">Upload your photo and get personalized frame recommendations based on your face shape</p>
+    </div>
+    <div class="frames-grid">
+      <div class="card frame-upload-card">
+        <div class="card-header-icon">🤳</div>
+        <h3>Upload Your Photo</h3>
+        <div class="upload-zone" id="faceUploadZone">
+          <div class="upload-icon">😊</div>
+          <p>Upload a clear front-facing photo</p>
+          <label class="btn-upload" for="faceInput">Choose Photo</label>
+          <input type="file" id="faceInput" accept="image/*" hidden />
+        </div>
+        <div class="face-preview" id="facePreview" style="display:none">
+          <img id="faceImg" src="" alt="Face" />
+        </div>
+        <button class="btn-primary btn-full" id="detectFaceBtn" disabled>🔍 Detect Face Shape</button>
+      </div>
+      <div class="card frame-result-card" id="frameResult" style="display:none">
+        <div class="face-shape-badge" id="faceShapeBadge">Oval</div>
+        <h3 id="faceShapeTitle">Your Face Shape</h3>
+        <p id="faceShapeDesc"></p>
+        <div class="frame-recommendations" id="frameRecs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ EYE TIPS ═══════════════════════════════ -->
+<section class="section section-alt" id="tips">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">Wellness</div>
+      <h2 class="section-title">Eye Care Tips</h2>
+      <p class="section-sub">Expert advice to keep your eyes healthy</p>
+    </div>
+    <div class="tips-carousel-wrap">
+      <button class="carousel-btn prev" id="tipsPrev">‹</button>
+      <div class="tips-carousel" id="tipsCarousel">
+        <!-- Populated by JS -->
+      </div>
+      <button class="carousel-btn next" id="tipsNext">›</button>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ DASHBOARD ═══════════════════════════════ -->
+<section class="section" id="dashboard">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">Analytics</div>
+      <h2 class="section-title">Your Dashboard</h2>
+      <p class="section-sub">Track your eye health journey</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card" data-color="red">
+        <div class="stat-icon">🔬</div>
+        <div class="stat-info">
+          <span class="stat-value" id="totalScans">0</span>
+          <p>Total Scans</p>
+        </div>
+      </div>
+      <div class="stat-card" data-color="green">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+          <span class="stat-value" id="healthyEyes">0</span>
+          <p>Healthy Eyes</p>
+        </div>
+      </div>
+      <div class="stat-card" data-color="orange">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-info">
+          <span class="stat-value" id="diseasesDetected">0</span>
+          <p>Diseases Detected</p>
+        </div>
+      </div>
+      <div class="stat-card" data-color="blue">
+        <div class="stat-icon">🏥</div>
+        <div class="stat-info">
+          <span class="stat-value" id="hospitalSearches">0</span>
+          <p>Hospital Searches</p>
+        </div>
+      </div>
+      <div class="stat-card" data-color="purple">
+        <div class="stat-icon">📄</div>
+        <div class="stat-info">
+          <span class="stat-value" id="reportsDownloaded">0</span>
+          <p>Reports Downloaded</p>
+        </div>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="card chart-card">
+        <h4>Scan History (Last 7 Days)</h4>
+        <canvas id="scanHistoryChart"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h4>Disease Distribution</h4>
+        <canvas id="diseaseChart"></canvas>
+      </div>
+    </div>
+    <div class="card activity-card">
+      <h4>Recent Activity</h4>
+      <div class="activity-list" id="activityList">
+        <div class="activity-empty">No activity yet. Start your first scan!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ TESTIMONIALS ═══════════════════════════════ -->
+<section class="section section-alt" id="testimonials">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">Reviews</div>
+      <h2 class="section-title">What Users Say</h2>
+    </div>
+    <div class="testimonials-grid" id="testimonialsGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="logo-icon">👁</div>
+        <span class="logo-text">Vision<span class="logo-accent">Scan</span></span>
+      </div>
+      <p>AI-powered eye health detection for everyone. Early detection saves vision.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Quick Links</h5>
+      <a href="#scanner">AI Scanner</a>
+      <a href="#hospitals">Hospitals</a>
+      <a href="#frames">Frame Advisor</a>
+      <a href="#tips">Eye Tips</a>
+    </div>
+    <div class="footer-links">
+      <h5>Support</h5>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Contact Us</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="footer-newsletter">
+      <h5>Stay Updated</h5>
+      <p>Get eye health tips in your inbox</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Your email" class="form-input" />
+        <button class="btn-primary btn-sm">Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 VisionScan. Built with ❤️ for better eye health.</p>
+    <p>⚠️ For informational purposes only. Always consult a qualified ophthalmologist.</p>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
